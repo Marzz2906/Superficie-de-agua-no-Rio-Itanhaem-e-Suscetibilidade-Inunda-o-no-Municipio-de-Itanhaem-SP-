@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rio Itanhaém — Dinâmica Fluvial e Projeções de Inundação | TCC UNIFESP</title>
+  <meta name="description" content="Plataforma educacional e científica de TCC (UNIFESP) sobre a dinâmica fluvial da Bacia Hidrográfica do Rio Itanhaém, seus afluentes, o fenômeno do Encontro das Águas e projeções de áreas de inundação via Google Earth Engine." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Leaflet para apoio cartográfico interativo da bacia de Itanhaém -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Barra Superior Institucional TCC -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span class="top-badge">Trabalho de Conclusão de Curso (TCC) &bull; UNIFESP</span>
+      <span class="top-info">Estudo Hidrológico: Dinâmica Fluvial do Rio Itanhaém e Modelagem de Inundação</span>
+      <a href="https://onyx-ivy-493000-f8.projects.earthengine.app/view/registro-histrico-do-rio-itanham" target="_blank" rel="noopener noreferrer" class="top-gee-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Google Earth Engine
+      </a>
+    </div>
+  </div>
+
+  <!-- Cabeçalho e Navegação Principal -->
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand">
+        <div class="brand-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+            <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+            <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Rio Itanhaém</span>
+          <span class="brand-subtitle">Dinâmica Fluvial &amp; Inundações</span>
+        </div>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu de navegação" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegação Principal">
+        <ul class="nav-list">
+          <li><a href="#inicio" class="nav-link active">Início</a></li>
+          <li><a href="#hidrografia" class="nav-link">O Rio e Afluentes</a></li>
+          <li><a href="#encontro-aguas" class="nav-link">Encontro das Águas</a></li>
+          <li><a href="#galeria" class="nav-link">Galeria (Guara)</a></li>
+          <li><a href="#autoras-tcc" class="nav-link">Equipe TCC</a></li>
+          <li>
+            <a href="#projecoes-mapa" class="btn-projecoes-nav">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
+                <line x1="9" y1="3" x2="9" y2="18"/>
+                <line x1="15" y1="6" x2="15" y2="21"/>
+              </svg>
+              Projeções de Inundação
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / PÁGINA INICIAL INFORMATIVA -->
+    <section class="hero" id="inicio">
+      <div class="hero-bg">
+        <img src="img/panoramica-rio-itanhaem.jpg" alt="Vista aérea panorâmica do Rio Itanhaém ao pôr do sol chegando à foz na cidade de Itanhaém" />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-tag-group">
+          <span class="badge-pill badge-teal">Bacia Hidrográfica do Litoral Sul - SP</span>
+          <span class="badge-pill badge-amber">Pesquisa Acadêmica &bull; TCC UNIFESP</span>
+        </div>
+
+        <h1 class="hero-title">
+          Dinâmica Fluvial do <span class="text-gradient">Rio Itanhaém</span> e Projeções de Áreas de Inundação
+        </h1>
+
+        <p class="hero-description">
+          Formado pela confluência do <strong>Rio Preto</strong> (margem direita) e do <strong>Rio Branco</strong> (margem esquerda), o curso principal do Rio Itanhaém percorre aproximadamente <strong>7 km</strong> até sua foz no Oceano Atlântico, recebendo importantes afluentes que atravessam o tecido urbano e áreas naturais do município.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projecoes-mapa" class="btn btn-primary-cta">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Acessar Projeções de Inundação
+          </a>
+          <a href="#hidrografia" class="btn btn-secondary-cta">
+            Conhecer Afluentes e Trajeto Urbano
+          </a>
+          <a href="#encontro-aguas" class="btn btn-ghost-cta">
+            Fenômeno do Encontro das Águas
+          </a>
+        </div>
+
+        <!-- Indicadores Hidrográficos Rápidos -->
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-number">~7 km</span>
+            <span class="stat-label">Extensão do curso principal (do Encontro das Águas até a foz)</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">2 Rios Formadores</span>
+            <span class="stat-label">Rio Preto (lado direito) + Rio Branco (lado esquerdo)</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">6 Afluentes</span>
+            <span class="stat-label">Guapurá, Cabuçú, Negro Morto, Volta Deixada, Campininha e Poço</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">5 Níveis</span>
+            <span class="stat-label">Classes de suscetibilidade mapeadas via Google Earth Engine</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 1: HIDROGRAFIA, DETALHES DO RIO E AFLUENTES -->
+    <section class="section section-light" id="hidrografia">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Caracterização Hidrográfica e Urbana</span>
+          <h2 class="section-title">Formação, Curso Principal e Afluentes do Rio Itanhaém</h2>
+          <p class="section-subtitle">
+            Compreender por onde passam os braços e afluentes do Rio Itanhaém é essencial para identificar os pontos de estrangulamento de drenagem e as zonas suscetíveis a alagamentos e inundações na cidade.
+          </p>
+        </div>
+
+        <!-- Painel de Formação do Rio Principal -->
+        <div class="formation-banner">
+          <div class="formation-col formation-right-bank">
+            <div class="formation-tag">Margem Direita</div>
+            <h3>Rio Preto</h3>
+            <p>
+              Vem pelo <strong>lado direito</strong> com águas escuras características da planície costeira e mata de restinga, ricas em matéria orgânica dissolvida (ácidos húmicos e fúlvicos).
+            </p>
+          </div>
+
+          <div class="formation-center">
+            <div class="confluence-circle">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 3v7a6 6 0 0 0 6 6 6 6 0 0 0 6-6V3"/>
+                <line x1="12" y1="16" x2="12" y2="21"/>
+                <polyline points="9 18 12 21 15 18"/>
+              </svg>
+            </div>
+            <span class="confluence-title">Encontro das Águas</span>
+            <span class="confluence-sub">Origina o <strong>Rio Itanhaém</strong> (~7 km até a foz)</span>
+          </div>
+
+          <div class="formation-col formation-left-bank">
+            <div class="formation-tag">Margem Esquerda</div>
+            <h3>Rio Branco</h3>
+            <p>
+              Vem pelo <strong>lado esquerdo</strong> trazendo águas mais claras e barrentas, com maior carga de sedimentos minerais em suspensão oriundos das encostas da Serra do Mar.
+            </p>
+          </div>
+        </div>
+
+        <!-- Diagrama Interativo Esquemático + Lista de Afluentes -->
+        <div class="hydro-grid">
+          <!-- Coluna Esquerda: Esquema Visual Interativo dos 7 km -->
+          <div class="hydro-diagram-card">
+            <div class="diagram-header">
+              <h3>Esquema Fluvial: Do Encontro das Águas à Foz (7 km)</h3>
+              <p>Clique em um afluente no esquema ou nos cartões ao lado para destacar sua posição e relação com os bairros de Itanhaém.</p>
+            </div>
+
+            <div class="river-schematic-wrapper">
+              <svg class="river-svg" viewBox="0 0 500 620" role="img" aria-label="Diagrama esquemático do Rio Itanhaém e seus 6 afluentes">
+                <defs>
+                  <linearGradient id="mainRiverGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3b2f2f" />
+                    <stop offset="50%" stop-color="#1e4d5c" />
+                    <stop offset="100%" stop-color="#0d9488" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Rótulos de Margem -->
+                <text x="30" y="30" class="svg-bank-label">LADO ESQUERDO (Margem Esquerda)</text>
+                <text x="290" y="30" class="svg-bank-label">LADO DIREITO (Margem Direita)</text>
+
+                <!-- Rio Branco (Esquerdo) -->
+                <path d="M 90 55 Q 170 85 250 130" fill="none" stroke="#c29b61" stroke-width="14" stroke-linecap="round" />
+                <text x="65" y="50" class="svg-river-source">Rio Branco (Esq.)</text>
+
+                <!-- Rio Preto (Direito) -->
+                <path d="M 410 55 Q 330 85 250 130" fill="none" stroke="#2c221e" stroke-width="14" stroke-linecap="round" />
+                <text x="335" y="50" class="svg-river-source">Rio Preto (Dir.)</text>
+
+                <!-- Ponto do Encontro das Águas -->
+                <circle cx="250" cy="130" r="11" fill="#f59e0b" stroke="#fff" stroke-width="3" />
+                <text x="268" y="134" class="svg-milestone">Encontro das Águas (km 0)</text>
+
+                <!-- Calha Principal do Rio Itanhaém (7 km) -->
+                <path d="M 250 130 C 245 220, 260 310, 245 400 C 235 460, 255 510, 250 560" fill="none" stroke="url(#mainRiverGrad)" stroke-width="22" stroke-linecap="round" />
+
+                <!-- 1. Rio Guapurá (Esquerdo) -->
+                <g class="svg-tributary" data-trib="guapura">
+                  <path d="M 70 175 Q 160 185 242 200" fill="none" stroke="#0284c7" stroke-width="8" stroke-linecap="round" />
+                  <circle cx="145" cy="186" r="7" fill="#0284c7" stroke="#fff" stroke-width="2" />
+                  <text x="35" y="168" class="svg-trib-text">1. Rio Guapurá (Esq.)</text>
+                </g>
+
+                <!-- 2. Ribeirão Cabuçú (Direito) -->
+                <g class="svg-tributary" data-trib="cabucu">
+                  <path d="M 430 225 Q 340 235 256 250" fill="none" stroke="#0d9488" stroke-width="8" stroke-linecap="round" />
+                  <circle cx="350" cy="238" r="7" fill="#0d9488" stroke="#fff" stroke-width="2" />
+                  <text x="320" y="218" class="svg-trib-text">2. Rib. Cabuçú (Dir.)</text>
+                </g>
+
+                <!-- 3. Rio Negro Morto (Esquerdo) -->
+                <g class="svg-tributary" data-trib="negro-morto">
+                  <path d="M 65 290 Q 155 300 246 315" fill="none" stroke="#0284c7" stroke-width="8" stroke-linecap="round" />
+                  <circle cx="145" cy="301" r="7" fill="#0284c7" stroke="#fff" stroke-width="2" />
+                  <text x="30" y="282" class="svg-trib-text">3. Rio Negro Morto (Esq.)</text>
+                </g>
+
+                <!-- 4. Rio Volta Deixada (Direito) -->
+                <g class="svg-tributary" data-trib="volta-deixada">
+                  <path d="M 430 345 C 390 320, 340 390, 252 370" fill="none" stroke="#0d9488" stroke-width="8" stroke-linecap="round" />
+                  <circle cx="350" cy="358" r="7" fill="#0d9488" stroke="#fff" stroke-width="2" />
+                  <text x="305" y="335" class="svg-trib-text">4. Rio Volta Deixada (Dir.)</text>
+                </g>
+
+                <!-- 5. Rio Campininha (Esquerdo - Perto da Etec) -->
+                <g class="svg-tributary active" data-trib="campininha">
+                  <path d="M 60 415 Q 150 425 240 435" fill="none" stroke="#e11d48" stroke-width="9" stroke-linecap="round" />
+                  <circle cx="140" cy="424" r="8" fill="#e11d48" stroke="#fff" stroke-width="2.5" />
+                  <text x="25" y="402" class="svg-trib-text highlight-etec">5. Rio Campininha (Esq. • Etec)</text>
+                </g>
+
+                <!-- 6. Rio do Poço (Esquerdo) -->
+                <g class="svg-tributary" data-trib="poco">
+                  <path d="M 75 495 Q 160 505 245 510" fill="none" stroke="#0284c7" stroke-width="8" stroke-linecap="round" />
+                  <circle cx="150" cy="502" r="7" fill="#0284c7" stroke="#fff" stroke-width="2" />
+                  <text x="35" y="486" class="svg-trib-text">6. Rio do Poço (Esq.)</text>
+                </g>
+
+                <!-- Foz / Oceano Atlântico -->
+                <rect x="140" y="560" width="220" height="45" rx="10" fill="#0f766e" />
+                <text x="250" y="587" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="13">FOZ NA CIDADE • BOCA DA BARRA (~7 km)</text>
+              </svg>
+            </div>
+
+            <div class="diagram-legend">
+              <span class="legend-item"><i class="dot dot-left"></i> Margem Esquerda (4 afluentes)</span>
+              <span class="legend-item"><i class="dot dot-right"></i> Margem Direita (2 afluentes)</span>
+              <span class="legend-item"><i class="dot dot-etec"></i> Destaque Urbano (Próximo à Etec)</span>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Cartões Detalhados dos Afluentes -->
+          <div class="tributaries-panel">
+            <div class="filter-bar" role="tablist" aria-label="Filtrar afluentes por margem">
+              <button class="filter-btn active" data-filter="all">Todos (6)</button>
+              <button class="filter-btn" data-filter="esquerdo">Margem Esquerda (4)</button>
+              <button class="filter-btn" data-filter="direito">Margem Direita (2)</button>
+            </div>
+
+            <div class="tributaries-list" id="tributariesList">
+              <!-- 1. Rio Guapurá -->
+              <article class="trib-card" data-side="esquerdo" data-trib="guapura">
+                <div class="trib-card-header">
+                  <span class="trib-side-badge side-left">Margem Esquerda</span>
+                  <span class="trib-order">Afluente #01</span>
+                </div>
+                <h4 class="trib-name">Rio Guapurá</h4>
+                <p class="trib-desc">
+                  Deságua pela margem esquerda logo no trecho superior após a formação do Rio Itanhaém. Corta a região do <strong>Bairro Guapurá</strong> e áreas de transição entre mata de restinga e manguezais, sendo um importante corredor ecológico e de escoamento pluvial da zona leste/norte do município.
+                </p>
+                <div class="trib-meta">
+                  <span><strong>Áreas que atravessa:</strong> Região do Guapurá, áreas de restinga preservada e bordas de expansão urbana.</span>
+                </div>
+              </article>
+
+              <!-- 2. Ribeirão Cabuçú -->
+              <article class="trib-card" data-side="direito" data-trib="cabucu">
+                <div class="trib-card-header">
+                  <span class="trib-side-badge side-right">Margem Direita</span>
+                  <span class="trib-order">Afluente #02</span>
+                </div>
+                <h4 class="trib-name">Ribeirão Cabuçú</h4>
+                <p class="trib-desc">
+                  Importante tributário da <strong>margem direita</strong> do Rio Itanhaém. Responsável pela drenagem de terras baixas e áreas rurais/periurbanas situadas a oeste do canal principal, influenciando diretamente o volume hídrico em períodos de chuvas intensas na serra e planície.
+                </p>
+                <div class="trib-meta">
+                  <span><strong>Áreas que atravessa:</strong> Planície aluvial direita, áreas de várzea e vegetação ciliar.</span>
+                </div>
+              </article>
+
+              <!-- 3. Rio Negro Morto -->
+              <article class="trib-card" data-side="esquerdo" data-trib="negro-morto">
+                <div class="trib-card-header">
+                  <span class="trib-side-badge side-left">Margem Esquerda</span>
+                  <span class="trib-order">Afluente #03</span>
+                </div>
+                <h4 class="trib-name">Rio Negro Morto</h4>
+                <p class="trib-desc">
+                  Localizado na <strong>margem esquerda</strong>, caracteriza-se pela baixa velocidade de escoamento e águas escuras ricas em compostos orgânicos vegetais. Funciona como zona natural de amortecimento de cheias e abrigo para a fauna estuarina.
+                </p>
+                <div class="trib-meta">
+                  <span><strong>Áreas que atravessa:</strong> Zonas de manguezal e baixadas úmidas da margem esquerda.</span>
+                </div>
+              </article>
+
+              <!-- 4. Rio Volta Deixada -->
+              <article class="trib-card" data-side="direito" data-trib="volta-deixada">
+                <div class="trib-card-header">
+                  <span class="trib-side-badge side-right">Margem Direita</span>
+                  <span class="trib-order">Afluente #04</span>
+                </div>
+                <h4 class="trib-name">Rio Volta Deixada</h4>
+                <p class="trib-desc">
+                  Afluente da <strong>margem direita</strong> cujo nome remete à dinâmica meandrante da planície fluvial costeira (antigas curvas e braços de rio na margem direita). Recebe forte influência do regime de marés que adentra a calha principal do Rio Itanhaém.
+                </p>
+                <div class="trib-meta">
+                  <span><strong>Áreas que atravessa:</strong> Porção média-baixa da margem direita e áreas de mangue.</span>
+                </div>
+              </article>
+
+              <!-- 5. Rio Campininha (Destaque Etec) -->
+              <article class="trib-card trib-card-highlight active" data-side="esquerdo" data-trib="campininha">
+                <div class="trib-card-header">
+                  <span class="trib-side-badge side-left">Margem Esquerda</span>
+                  <span class="trib-highlight-tag">Destaque Urbano • Próximo à Etec</span>
+                </div>
+                <h4 class="trib-name">Rio Campininha</h4>
+                <p class="trib-desc">
+                  Um dos afluentes urbanos mais conhecidos pelos moradores e estudantes: entra pela <strong>margem esquerda</strong> e corta áreas densamente habitadas da cidade, <strong>passando bem perto da Etec de Itanhaém</strong> (região dos bairros Anchieta, Jardim Mosteiro e Belas Artes). Por cruzar áreas urbanizadas, sofre diretamente os efeitos de impermeabilização do solo e represamento de maré em dias de chuva forte.
+                </p>
+                <div class="trib-meta">
+                  <span><strong>Áreas que atravessa:</strong> Proximidades da <strong>Etec de Itanhaém</strong>, Bairro Anchieta, Jardim Mosteiro, Belas Artes e entorno urbano até desaguar no Rio Itanhaém.</span>
+                </div>
+              </article>
+
+              <!-- 6. Rio do Poço -->
+              <article class="trib-card" data-side="esquerdo" data-trib="poco">
+                <div class="trib-card-header">
+                  <span class="trib-side-badge side-left">Margem Esquerda</span>
+                  <span class="trib-order">Afluente #06</span>
+                </div>
+                <h4 class="trib-name">Rio do Poço</h4>
+                <p class="trib-desc">
+                  Situado na <strong>margem esquerda</strong> no trecho mais próximo à foz e à área central, atravessa a região do bairro do Poço / Sabaúna. Sofre intensa influência hidrodinâmica das marés oceânicas, sendo um ponto crítico no monitoramento de cotas de inundação costeira e fluvial.
+                </p>
+                <div class="trib-meta">
+                  <span><strong>Áreas que atravessa:</strong> Bairro do Poço, imediações da área central e zona estuarina próxima à ponte e à foz.</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: FENÔMENO DO ENCONTRO DAS ÁGUAS (COMPARAÇÃO COM O RIO AMAZONAS) -->
+    <section class="section section-dark" id="encontro-aguas">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow eyebrow-amber">Fenômeno Físico-Químico Fluvial</span>
+          <h2 class="section-title text-white">O Encontro das Águas: Do Rio Itanhaém ao Rio Amazonas</h2>
+          <p class="section-subtitle text-slate">
+            A formação do Rio Itanhaém pela junção do Rio Preto com o Rio Branco produz um contraste visual impressionante na coloração das águas — um fenômeno governado pelos mesmos princípios físicos e geoquímicos observados na Amazônia.
+          </p>
+        </div>
+
+        <div class="waters-comparison-grid">
+          <!-- Imagem 1: Comparação com o Rio Amazonas -->
+          <div class="waters-photo-card">
+            <div class="waters-img-wrapper">
+              <img src="img/encontro-das-aguas/O-rio-de-duas-cores-no-Brasil-onde-aguas-negras-e-barrentas-correm-lado-a-lado-por-quilometros-sem-se-misturar-criando-uma-fronteira-liquida-na-imensidao-da-Amazonia.jpg" alt="Encontro das águas negras e barrentas correndo lado a lado, referência comparativa do Rio Amazonas" class="lightbox-trigger" />
+              <span class="photo-tag">Paralelo Amazônico: Rio Negro &amp; Rio Solimões</span>
+            </div>
+            <div class="waters-card-body">
+              <h3>A Fronteira Líquida no Rio Amazonas</h3>
+              <p>
+                No famoso Encontro das Águas amazônico, o <strong>Rio Negro</strong> (de águas escuras, ácidas e pobres em sedimentos minerais) encontra o <strong>Rio Solimões</strong> (de águas barrentas, densas e carregadas de argila e silte andino). As águas correm lado a lado sem se misturar imediatamente devido às diferenças de <strong>densidade, temperatura e velocidade de escoamento</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Imagem 2: Dinâmica de Cores no Rio Itanhaém -->
+          <div class="waters-photo-card">
+            <div class="waters-img-wrapper">
+              <img src="img/foz-encontro-itanhaem.jpg" alt="Contraste de coloração das águas escuras do Rio Itanhaém em sua foz encontrando as águas costeiras" class="lightbox-trigger" />
+              <span class="photo-tag tag-teal">Dinâmica Local: Rio Itanhaém (Preto + Branco e Foz)</span>
+            </div>
+            <div class="waters-card-body">
+              <h3>O Fenômeno em Itanhaém: Rio Preto, Rio Branco e Foz</h3>
+              <p>
+                Em escala regional, o <strong>Rio Itanhaém</strong> protagoniza esse mesmo espetáculo em dois momentos: primeiro na confluência do <strong>Rio Preto</strong> (lado direito, rico em ácidos húmicos da decomposição orgânica da restinga, gerando o tom escuro de "chá preto") com o <strong>Rio Branco</strong> (lado esquerdo, com maior turbidez mineral proveniente da Serra do Mar); e novamente na <strong>foz (Boca da Barra)</strong>, onde a pluma escura do rio encontra o verde-esmeralda salino do Oceano Atlântico.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabela/Quadro Técnico Comparativo -->
+        <div class="science-explainer">
+          <div class="explainer-header">
+            <h3>Por que as águas têm cores tão diferentes e demoram a se misturar?</h3>
+            <p>Síntese comparativa para fundamentação teórica do TCC sobre hidrodinâmica e qualidade da água:</p>
+          </div>
+
+          <div class="comparison-pillars">
+            <div class="pillar-item">
+              <span class="pillar-icon">01</span>
+              <h4>Composição Geoquímica (Cor Escura)</h4>
+              <p>
+                Assim como no Rio Negro amazônico, o <strong>Rio Preto</strong> drena solos arenosos de restinga e florestas paludosas. A decomposição lenta de folhas e matéria vegetal libera <em>ácidos húmicos e fúlvicos</em> dissolvidos, tingindo a água de marrom-escuro/preto com pH mais ácido, mas baixa carga de lama em suspensão.
+              </p>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-icon">02</span>
+              <h4>Carga Sedimentar (Cor Clara / Barrenta)</h4>
+              <p>
+                De modo análogo ao Rio Solimões, o <strong>Rio Branco</strong> capta drenagens que descem as encostas íngremes da Serra do Mar com maior energia erosiva, transportando partículas minerais em suspensão (silte, argila e areia fina), o que lhe confere tonalidade mais clara/barrenta.
+              </p>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-icon">03</span>
+              <h4>Densidade, Temperatura e Maré</h4>
+              <p>
+                A diferença de concentração de sólidos em suspensão, somada a variações de temperatura e ao efeito da <strong>cunha salina da maré</strong> ao longo dos 7 km do Rio Itanhaém, cria gradientes de densidade que mantêm frentes visíveis entre as massas d'água.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: SEÇÃO DE PROJEÇÕES DE INUNDAÇÃO E MAPA INTERATIVO (GOOGLE EARTH ENGINE) -->
+    <section class="section section-projections" id="projecoes-mapa">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow eyebrow-red">Modelagem Geoespacial e Risco Hidrológico</span>
+          <h2 class="section-title">Projeções de Áreas de Inundação e Mapa Histórico</h2>
+          <p class="section-subtitle">
+            Análise espacial da suscetibilidade a inundações na Bacia do Rio Itanhaém processada com dados de sensoriamento remoto e topografia na plataforma <strong>Google Earth Engine</strong>.
+          </p>
+        </div>
+
+        <!-- Abas de Alternância da Seção de Projeções -->
+        <div class="projection-tabs" role="tablist" aria-label="Visualizações do Mapa e Projeções">
+          <button class="proj-tab active" data-tab="tab-suscetibilidade" role="tab" aria-selected="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Mapa de Suscetibilidade de Inundação (TCC)
+          </button>
+          <button class="proj-tab" data-tab="tab-gee-embed" role="tab" aria-selected="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+            Mapa Interativo Embutido &amp; Google Earth Engine
+          </button>
+        </div>
+
+        <!-- ABA 1: MAPA DE SUSCETIBILIDADE DE INUNDAÇÃO (IMG_4839.png) -->
+        <div class="proj-tab-content active" id="tab-suscetibilidade">
+          <div class="susceptibility-layout">
+            <!-- Visualizador do Mapa com Zoom/Lupa -->
+            <div class="map-viewer-card">
+              <div class="map-viewer-toolbar">
+                <div class="toolbar-title">
+                  <span class="status-dot"></span>
+                  <strong>Mapa de Suscetibilidade de Inundação do Município de Itanhaém-SP</strong>
+                </div>
+                <div class="toolbar-actions">
+                  <button class="tool-btn" id="zoomInBtn" title="Aumentar Zoom">+</button>
+                  <button class="tool-btn" id="zoomResetBtn" title="Restaurar Zoom">100%</button>
+                  <button class="tool-btn" id="zoomOutBtn" title="Diminuir Zoom">&minus;</button>
+                  <button class="tool-btn" id="fullscreenMapBtn" title="Abrir em Tela Cheia">Tela Cheia</button>
+                </div>
+              </div>
+
+              <div class="map-canvas-container" id="mapCanvasContainer">
+                <img
+                  src="img/mapa/550d7699-5eea-4ab3-9293-f6eb9b026085.jpg"
+                  alt="Mapa de Suscetibilidade de Inundação do Município de Itanhaém-SP gerado com Google Earth Engine"
+                  id="susceptibilityMapImg"
+                  class="susceptibility-img"
+                />
+              </div>
+
+              <div class="map-viewer-footer">
+                <span>Dica: Use os botões de zoom ou clique na imagem para inspecionar os cursos d'água em azul e as manchas de inundação.</span>
+                <a href="https://onyx-ivy-493000-f8.projects.earthengine.app/view/registro-histrico-do-rio-itanham" target="_blank" rel="noopener noreferrer" class="gee-external-btn">
+                  Abrir Código no Google Earth Engine &nearr;
+                </a>
+              </div>
+            </div>
+
+            <!-- Legenda Analítica Interativa e Interpretação -->
+            <div class="map-analysis-sidebar">
+              <div class="analysis-card">
+                <h3>Classificação de Suscetibilidade</h3>
+                <p class="analysis-intro">
+                  A projeção cruza altimetria, declividade, distância da rede de drenagem e acúmulo de fluxo da bacia do Rio Itanhaém:
+                </p>
+
+                <ul class="risk-legend-list">
+                  <li class="risk-item" data-risk="muito-alta">
+                    <span class="risk-swatch swatch-muito-alta"></span>
+                    <div class="risk-info">
+                      <strong>Muito Alta</strong>
+                      <p>Planície fluviomarinha imediata ao longo dos 7 km do Rio Itanhaém, foz do Rio Campininha (região próxima à Etec), Rio do Poço e várzeas baixas do Rio Preto e Rio Branco.</p>
+                    </div>
+                  </li>
+                  <li class="risk-item" data-risk="alta">
+                    <span class="risk-swatch swatch-alta"></span>
+                    <div class="risk-info">
+                      <strong>Alta</strong>
+                      <p>Terraços fluviais baixos e áreas urbanas adjacentes aos afluentes (Guapurá, Cabuçú, Volta Deixada e Negro Morto) sob influência de maré sizígia combinada a chuvas intensas.</p>
+                    </div>
+                  </li>
+                  <li class="risk-item" data-risk="moderada">
+                    <span class="risk-swatch swatch-moderada"></span>
+                    <div class="risk-info">
+                      <strong>Moderada</strong>
+                      <p>Planície costeira intermediária (cordões litorâneos internos), sujeita a alagamentos temporários por deficiência de macrodrenagem urbana.</p>
+                    </div>
+                  </li>
+                  <li class="risk-item" data-risk="baixa">
+                    <span class="risk-swatch swatch-baixa"></span>
+                    <div class="risk-info">
+                      <strong>Baixa</strong>
+                      <p>Setores de transição para relevo ondulado no interior da bacia, com escoamento superficial mais rápido.</p>
+                    </div>
+                  </li>
+                  <li class="risk-item" data-risk="muito-baixa">
+                    <span class="risk-swatch swatch-muito-baixa"></span>
+                    <div class="risk-info">
+                      <strong>Muito Baixa</strong>
+                      <p>Escarpas da Serra do Mar e morros isolados (altitudes elevadas e fortes declividades na porção norte/noroeste da bacia).</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="analysis-card gee-callout-card">
+                <h4>Fonte dos Dados: Google Earth Engine</h4>
+                <p>
+                  O processamento multitemporal e a geração da matriz de suscetibilidade utilizam scripts desenvolvidos no <strong>Google Earth Engine</strong>.
+                </p>
+                <a href="https://onyx-ivy-493000-f8.projects.earthengine.app/view/registro-histrico-do-rio-itanham" target="_blank" rel="noopener noreferrer" class="btn btn-gee-full">
+                  Acessar Plataforma Google Earth Engine
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABA 2: MAPA INTERATIVO EMBUTIDO (HISTÓRICO DO RIO ITANHAÉM + INTEGRAÇÃO GEE) -->
+        <div class="proj-tab-content" id="tab-gee-embed">
+          <div class="embedded-map-wrapper">
+            <div class="embedded-map-header">
+              <div>
+                <h3>Mapa Interativo Embutido — Registro Histórico do Rio Itanhaém (Google Earth Engine)</h3>
+                <p>
+                  Visualize diretamente o aplicativo interativo do <strong>Registro Histórico do Rio Itanhaém</strong> publicado no <strong>Google Earth Engine</strong> ou alterne para o mapa de pontos dos afluentes.
+                </p>
+              </div>
+              <div class="embed-mode-switch">
+                <button class="mode-btn active" id="modeGeeIframeBtn">App Google Earth Engine (Histórico)</button>
+                <button class="mode-btn" id="modeSatelliteBtn">Mapa de Pontos dos Afluentes</button>
+              </div>
+            </div>
+
+            <!-- Modo 1 (Padrão): Container de Integração Direta Google Earth Engine App -->
+            <div class="gee-iframe-stage" id="geeIframeStage">
+              <div class="gee-url-bar">
+                <label for="geeCustomUrl">App Google Earth Engine:</label>
+                <input
+                  type="url"
+                  id="geeCustomUrl"
+                  value="https://onyx-ivy-493000-f8.projects.earthengine.app/view/registro-histrico-do-rio-itanham"
+                  aria-label="URL do App Google Earth Engine"
+                />
+                <button class="btn-load-gee" id="reloadGeeIframeBtn">Recarregar Mapa</button>
+                <a href="https://onyx-ivy-493000-f8.projects.earthengine.app/view/registro-histrico-do-rio-itanham" target="_blank" rel="noopener noreferrer" class="btn-open-gee-tab">
+                  Abrir Mapa em Nova Aba &nearr;
+                </a>
+              </div>
+
+              <div class="gee-iframe-container">
+                <iframe
+                  id="geeEmbeddedFrame"
+                  src="https://onyx-ivy-493000-f8.projects.earthengine.app/view/registro-histrico-do-rio-itanham"
+                  title="Registro Histórico do Rio Itanhaém - Google Earth Engine App"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                ></iframe>
+                <div class="gee-iframe-helper">
+                  <p>
+                    <strong>Aplicação Google Earth Engine ativa:</strong> Conectado diretamente ao
+                    <a href="https://onyx-ivy-493000-f8.projects.earthengine.app/view/registro-histrico-do-rio-itanham" target="_blank" rel="noopener noreferrer">Registro Histórico do Rio Itanhaém (Earth Engine App)</a>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Modo 2: Mapa Satelital Interativo com camadas e marcadores dos afluentes -->
+            <div class="interactive-map-stage hidden" id="satelliteStage">
+              <div id="itanhaemLeafletMap" class="leaflet-map-box"></div>
+              <div class="map-stage-controls">
+                <span class="stage-label">Ir para ponto hidrográfico:</span>
+                <button class="map-jump-btn" data-lat="-24.1425" data-lng="-46.8175" data-zoom="14">Encontro das Águas (Rio Preto + Branco)</button>
+                <button class="map-jump-btn" data-lat="-24.1735" data-lng="-46.7885" data-zoom="15">Rio Campininha / Etec</button>
+                <button class="map-jump-btn" data-lat="-24.1550" data-lng="-46.7750" data-zoom="14">Rio Guapurá</button>
+                <button class="map-jump-btn" data-lat="-24.1845" data-lng="-46.7880" data-zoom="15">Foz do Rio Itanhaém (Boca da Barra)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: GALERIA DE IMAGENS (REGIÃO DO GUARA, ENCONTRO DAS ÁGUAS E BACIA) -->
+    <section class="section section-light" id="galeria">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Recursos Visuais e Fotográficos</span>
+          <h2 class="section-title">Galeria de Imagens: Região do Guara, Bacia e Encontro das Águas</h2>
+          <p class="section-subtitle">
+            Clique em qualquer fotografia para ampliar em tela cheia e visualizar os detalhes técnicos da paisagem hidrográfica de Itanhaém.
+          </p>
+        </div>
+
+        <div class="gallery-filters">
+          <button class="gal-filter-btn active" data-gal="todos">Todas as Fotos</button>
+          <button class="gal-filter-btn" data-gal="guara">Região do Guara &amp; Bacia</button>
+          <button class="gal-filter-btn" data-gal="encontro">Encontro das Águas</button>
+          <button class="gal-filter-btn" data-gal="mapeamento">Projeções &amp; Foz</button>
+        </div>
+
+        <div class="photo-gallery-grid" id="photoGalleryGrid">
+          <!-- Foto 1: Região do Guara -->
+          <figure class="gallery-item" data-category="guara">
+            <div class="gallery-img-box">
+              <img src="img/guara/13ADR861.jpg" alt="Região do Guara - Rio cercado por mata ciliar densa e ponte no curso fluvial" class="lightbox-trigger" />
+              <span class="gallery-badge">Região do Guara</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <h4>Região do Guara e Mata Ciliar</h4>
+              <p>Vista do leito fluvial com águas escuras-barrentas e densa cobertura vegetal nas margens, fundamental para a retenção de água da chuva e proteção das margens.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Foto 2: Encontro das Águas (Comparativo Amazonas) -->
+          <figure class="gallery-item" data-category="encontro">
+            <div class="gallery-img-box">
+              <img src="img/encontro-das-aguas/O-rio-de-duas-cores-no-Brasil-onde-aguas-negras-e-barrentas-correm-lado-a-lado-por-quilometros-sem-se-misturar-criando-uma-fronteira-liquida-na-imensidao-da-Amazonia.jpg" alt="Encontro das águas negras e barrentas correndo lado a lado sem se misturar" class="lightbox-trigger" />
+              <span class="gallery-badge badge-amber">Encontro das Águas</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <h4>Fronteira Líquida: Águas Escuras e Barrentas</h4>
+              <p>Fenômeno visual de contraste entre águas ricas em ácidos húmicos e águas ricas em sedimentos em suspensão, análogo à confluência do Rio Preto com o Rio Branco.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Foto 3: Encontro das Águas na Foz de Itanhaém -->
+          <figure class="gallery-item" data-category="encontro mapeamento">
+            <div class="gallery-img-box">
+              <img src="img/foz-encontro-itanhaem.jpg" alt="Foz do Rio Itanhaém mostrando o contraste entre a água escura do rio e o mar verde" class="lightbox-trigger" />
+              <span class="gallery-badge">Foz do Rio Itanhaém</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <h4>Pluma Estuarina na Foz de Itanhaém</h4>
+              <p>Ao final dos 7 km de extensão, as águas escuras do Rio Itanhaém desembocam no Oceano Atlântico, criando um nítido contraste de coloração na Boca da Barra.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Foto 4: Panorâmica Pôr do Sol do Rio Itanhaém -->
+          <figure class="gallery-item" data-category="guara mapeamento">
+            <div class="gallery-img-box">
+              <img src="img/panoramica-rio-itanhaem.jpg" alt="Vista aérea do trecho final do Rio Itanhaém e área urbana" class="lightbox-trigger" />
+              <span class="gallery-badge">Bacia Urbana e Estuário</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <h4>Calha Principal e Ocupação Urbana nas Margens</h4>
+              <p>Panorama aéreo evidenciando a relação direta entre o estuário do Rio Itanhaém, seus braços marginais e a malha urbana da cidade.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Foto 5: Mapa de Suscetibilidade -->
+          <figure class="gallery-item" data-category="mapeamento">
+            <div class="gallery-img-box">
+              <img src="img/mapa/550d7699-5eea-4ab3-9293-f6eb9b026085.jpg" alt="Mapa de Suscetibilidade de Inundação do Município de Itanhaém-SP" class="lightbox-trigger" />
+              <span class="gallery-badge badge-red">Projeção de Inundação</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <h4>Mapa de Suscetibilidade de Inundação (Itanhaém-SP)</h4>
+              <p>Mapeamento gerado para o TCC classificando as áreas desde suscetibilidade Muito Baixa (Serra) até Muito Alta (planície fluvial e urbana).</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5: AUTORAS DO TCC E INSTITUIÇÃO (UNIFESP) -->
+    <section class="section section-authors" id="autoras-tcc">
+      <div class="container">
+        <div class="authors-banner">
+          <div class="unifesp-logo-col">
+            <div class="unifesp-logo-frame">
+              <img src="img/logo-unifesp.jpg" alt="Logo da UNIFESP - Universidade Federal de São Paulo" />
+            </div>
+          </div>
+
+          <div class="authors-info-col">
+            <span class="section-eyebrow eyebrow-unifesp">Trabalho de Conclusão de Curso &bull; UNIFESP</span>
+            <h2>Autoras do Projeto e Pesquisa Acadêmica</h2>
+            <p class="authors-description">
+              Plataforma educacional e estudo sobre a dinâmica fluvial da Bacia do Rio Itanhaém e modelagem de projeção para áreas de inundação desenvolvidos na <strong>Universidade Federal de São Paulo (UNIFESP)</strong>.
+            </p>
+
+            <div class="authors-cards-grid">
+              <div class="author-card">
+                <div class="author-avatar">CM</div>
+                <div class="author-details">
+                  <strong class="author-name">Camilla Mell de Souza Barros</strong>
+                  <span class="author-inst">Universidade Federal de São Paulo (UNIFESP)</span>
+                </div>
+              </div>
+
+              <div class="author-card">
+                <div class="author-avatar">LA</div>
+                <div class="author-details">
+                  <strong class="author-name">Larissa Alves Chaves Felizardo</strong>
+                  <span class="author-inst">Universidade Federal de São Paulo (UNIFESP)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ ACADÊMICO -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="brand footer-brand">
+          <div class="brand-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+              <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+              <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Projeto Rio Itanhaém</span>
+            <span class="brand-subtitle">Plataforma Educacional de TCC &bull; UNIFESP</span>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Estudo sobre a dinâmica fluvial do Rio Itanhaém (formado pelo Rio Preto e Rio Branco ao longo de ~7 km até a foz), seus 6 afluentes principais e modelagem de projeção para áreas de inundação.
+        </p>
+        <div class="footer-unifesp-mini">
+          <img src="img/logo-unifesp.jpg" alt="UNIFESP" />
+          <div>
+            <strong>Autoras do TCC:</strong>
+            <span>Camilla Mell de Souza Barros</span>
+            <span>Larissa Alves Chaves Felizardo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Síntese Hidrográfica</h4>
+        <ul class="footer-list">
+          <li><strong>Formadores:</strong> Rio Preto (Direito) e Rio Branco (Esquerdo)</li>
+          <li><strong>Extensão Principal:</strong> ~7 km até a foz</li>
+          <li><strong>Margem Esquerda:</strong> Rio Guapurá, Rio Negro Morto, Rio Campininha (próximo à Etec) e Rio do Poço</li>
+          <li><strong>Margem Direita:</strong> Ribeirão Cabuçú e Rio Volta Deixada</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegação Rápida</h4>
+        <ul class="footer-links">
+          <li><a href="#hidrografia">Afluentes e Trajeto na Cidade</a></li>
+          <li><a href="#encontro-aguas">Encontro das Águas (Comparativo Amazonas)</a></li>
+          <li><a href="#projecoes-mapa">Projeções de Inundação e Mapa</a></li>
+          <li><a href="#galeria">Galeria de Fotos (Região do Guara)</a></li>
+          <li><a href="#autoras-tcc">Autoras do TCC (UNIFESP)</a></li>
+          <li><a href="https://onyx-ivy-493000-f8.projects.earthengine.app/view/registro-histrico-do-rio-itanham" target="_blank" rel="noopener noreferrer">Google Earth Engine &nearr;</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; Trabalho de Conclusão de Curso (TCC) — UNIFESP | Camilla Mell de Souza Barros &amp; Larissa Alves Chaves Felizardo.</p>
+      <a href="#topo" class="back-to-top">Voltar ao topo &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- MODAL LIGHTBOX PARA AMPLIAR IMAGENS E MAPAS -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visualização ampliada da imagem">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Fechar visualização">&times;</button>
+    <div class="lightbox-content">
+      <img src="" alt="" id="lightboxImg" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
