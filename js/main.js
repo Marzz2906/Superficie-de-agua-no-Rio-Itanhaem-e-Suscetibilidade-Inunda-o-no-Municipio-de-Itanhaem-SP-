@@ -209,7 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
     reloadGeeIframeBtn.addEventListener('click', () => {
       const targetUrl =
         geeCustomUrl.value.trim() ||
-        'https://onyx-ivy-493000-f8.projects.earthengine.app/view/registro-histrico-do-rio-itanham';
+        'https://onyx-ivy-493000-f8.projects.earthengine.app/view/registro-histrico-de-expanso-do-rio-itanham';
       geeEmbeddedFrame.src = targetUrl;
     });
   }
