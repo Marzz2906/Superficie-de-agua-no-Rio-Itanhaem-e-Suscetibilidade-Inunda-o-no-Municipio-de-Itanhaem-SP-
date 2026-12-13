@@ -8,13 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <!-- Leaflet para apoio cartográfico interativo da bacia de Itanhaém -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
-  <!-- Barra Superior Institucional TCC -->
   <div class="top-bar">
     <div class="container top-bar-inner">
       <span class="top-badge">Trabalho de Conclusão de Curso (TCC) &bull; UNIFESP</span>
@@ -26,7 +24,6 @@
     </div>
   </div>
 
-  <!-- Cabeçalho e Navegação Principal -->
   <header class="site-header" id="topo">
     <div class="container header-inner">
       <a href="#inicio" class="brand">
@@ -72,7 +69,6 @@
   </header>
 
   <main>
-    <!-- HERO / PÁGINA INICIAL INFORMATIVA -->
     <section class="hero" id="inicio">
       <div class="hero-bg">
         <img src="img/panoramica-rio-itanhaem.jpg" alt="Vista aérea panorâmica do Rio Itanhaém ao pôr do sol chegando à foz na cidade de Itanhaém" />
@@ -109,7 +105,6 @@
           </a>
         </div>
 
-        <!-- Indicadores Hidrográficos Rápidos -->
         <div class="hero-stats">
           <div class="stat-card">
             <span class="stat-number">~7 km</span>
@@ -131,7 +126,6 @@
       </div>
     </section>
 
-    <!-- SEÇÃO 1: HIDROGRAFIA, DETALHES DO RIO E AFLUENTES -->
     <section class="section section-light" id="hidrografia">
       <div class="container">
         <div class="section-header">
@@ -142,7 +136,6 @@
           </p>
         </div>
 
-        <!-- Painel de Formação do Rio Principal -->
         <div class="formation-banner">
           <div class="formation-col formation-right-bank">
             <div class="formation-tag">Margem Direita</div>
@@ -173,9 +166,7 @@
           </div>
         </div>
 
-        <!-- Diagrama Interativo Esquemático + Lista de Afluentes -->
         <div class="hydro-grid">
-          <!-- Coluna Esquerda: Esquema Visual Interativo dos 7 km -->
           <div class="hydro-diagram-card">
             <div class="diagram-header">
               <h3>Esquema Fluvial: Do Encontro das Águas à Foz (7 km)</h3>
@@ -192,68 +183,56 @@
                   </linearGradient>
                 </defs>
 
-                <!-- Rótulos de Margem -->
                 <text x="30" y="30" class="svg-bank-label">LADO ESQUERDO (Margem Esquerda)</text>
                 <text x="290" y="30" class="svg-bank-label">LADO DIREITO (Margem Direita)</text>
 
-                <!-- Rio Branco (Esquerdo) -->
                 <path d="M 90 55 Q 170 85 250 130" fill="none" stroke="#c29b61" stroke-width="14" stroke-linecap="round" />
                 <text x="65" y="50" class="svg-river-source">Rio Branco (Esq.)</text>
 
-                <!-- Rio Preto (Direito) -->
                 <path d="M 410 55 Q 330 85 250 130" fill="none" stroke="#2c221e" stroke-width="14" stroke-linecap="round" />
                 <text x="335" y="50" class="svg-river-source">Rio Preto (Dir.)</text>
 
-                <!-- Ponto do Encontro das Águas -->
                 <circle cx="250" cy="130" r="11" fill="#f59e0b" stroke="#fff" stroke-width="3" />
                 <text x="268" y="134" class="svg-milestone">Encontro das Águas (km 0)</text>
 
-                <!-- Calha Principal do Rio Itanhaém (7 km) -->
                 <path d="M 250 130 C 245 220, 260 310, 245 400 C 235 460, 255 510, 250 560" fill="none" stroke="url(#mainRiverGrad)" stroke-width="22" stroke-linecap="round" />
 
-                <!-- 1. Rio Guapurá (Esquerdo) -->
                 <g class="svg-tributary" data-trib="guapura">
                   <path d="M 70 175 Q 160 185 242 200" fill="none" stroke="#0284c7" stroke-width="8" stroke-linecap="round" />
                   <circle cx="145" cy="186" r="7" fill="#0284c7" stroke="#fff" stroke-width="2" />
                   <text x="35" y="168" class="svg-trib-text">1. Rio Guapurá (Esq.)</text>
                 </g>
 
-                <!-- 2. Ribeirão Cabuçú (Direito) -->
                 <g class="svg-tributary" data-trib="cabucu">
                   <path d="M 430 225 Q 340 235 256 250" fill="none" stroke="#0d9488" stroke-width="8" stroke-linecap="round" />
                   <circle cx="350" cy="238" r="7" fill="#0d9488" stroke="#fff" stroke-width="2" />
                   <text x="320" y="218" class="svg-trib-text">2. Rib. Cabuçú (Dir.)</text>
                 </g>
 
-                <!-- 3. Rio Negro Morto (Esquerdo) -->
                 <g class="svg-tributary" data-trib="negro-morto">
                   <path d="M 65 290 Q 155 300 246 315" fill="none" stroke="#0284c7" stroke-width="8" stroke-linecap="round" />
                   <circle cx="145" cy="301" r="7" fill="#0284c7" stroke="#fff" stroke-width="2" />
                   <text x="30" y="282" class="svg-trib-text">3. Rio Negro Morto (Esq.)</text>
                 </g>
 
-                <!-- 4. Rio Volta Deixada (Direito) -->
                 <g class="svg-tributary" data-trib="volta-deixada">
                   <path d="M 430 345 C 390 320, 340 390, 252 370" fill="none" stroke="#0d9488" stroke-width="8" stroke-linecap="round" />
                   <circle cx="350" cy="358" r="7" fill="#0d9488" stroke="#fff" stroke-width="2" />
                   <text x="305" y="335" class="svg-trib-text">4. Rio Volta Deixada (Dir.)</text>
                 </g>
 
-                <!-- 5. Rio Campininha (Esquerdo - Perto da Etec) -->
                 <g class="svg-tributary active" data-trib="campininha">
                   <path d="M 60 415 Q 150 425 240 435" fill="none" stroke="#e11d48" stroke-width="9" stroke-linecap="round" />
                   <circle cx="140" cy="424" r="8" fill="#e11d48" stroke="#fff" stroke-width="2.5" />
                   <text x="25" y="402" class="svg-trib-text highlight-etec">5. Rio Campininha (Esq. • Etec)</text>
                 </g>
 
-                <!-- 6. Rio do Poço (Esquerdo) -->
                 <g class="svg-tributary" data-trib="poco">
                   <path d="M 75 495 Q 160 505 245 510" fill="none" stroke="#0284c7" stroke-width="8" stroke-linecap="round" />
                   <circle cx="150" cy="502" r="7" fill="#0284c7" stroke="#fff" stroke-width="2" />
                   <text x="35" y="486" class="svg-trib-text">6. Rio do Poço (Esq.)</text>
                 </g>
 
-                <!-- Foz / Oceano Atlântico -->
                 <rect x="140" y="560" width="220" height="45" rx="10" fill="#0f766e" />
                 <text x="250" y="587" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="13">FOZ NA CIDADE • BOCA DA BARRA (~7 km)</text>
               </svg>
@@ -266,7 +245,6 @@
             </div>
           </div>
 
-          <!-- Coluna Direita: Cartões Detalhados dos Afluentes -->
           <div class="tributaries-panel">
             <div class="filter-bar" role="tablist" aria-label="Filtrar afluentes por margem">
               <button class="filter-btn active" data-filter="all">Todos (6)</button>
@@ -275,7 +253,6 @@
             </div>
 
             <div class="tributaries-list" id="tributariesList">
-              <!-- 1. Rio Guapurá -->
               <article class="trib-card" data-side="esquerdo" data-trib="guapura">
                 <div class="trib-card-header">
                   <span class="trib-side-badge side-left">Margem Esquerda</span>
@@ -290,7 +267,6 @@
                 </div>
               </article>
 
-              <!-- 2. Ribeirão Cabuçú -->
               <article class="trib-card" data-side="direito" data-trib="cabucu">
                 <div class="trib-card-header">
                   <span class="trib-side-badge side-right">Margem Direita</span>
@@ -305,7 +281,6 @@
                 </div>
               </article>
 
-              <!-- 3. Rio Negro Morto -->
               <article class="trib-card" data-side="esquerdo" data-trib="negro-morto">
                 <div class="trib-card-header">
                   <span class="trib-side-badge side-left">Margem Esquerda</span>
@@ -320,7 +295,6 @@
                 </div>
               </article>
 
-              <!-- 4. Rio Volta Deixada -->
               <article class="trib-card" data-side="direito" data-trib="volta-deixada">
                 <div class="trib-card-header">
                   <span class="trib-side-badge side-right">Margem Direita</span>
@@ -335,7 +309,6 @@
                 </div>
               </article>
 
-              <!-- 5. Rio Campininha (Destaque Etec) -->
               <article class="trib-card trib-card-highlight active" data-side="esquerdo" data-trib="campininha">
                 <div class="trib-card-header">
                   <span class="trib-side-badge side-left">Margem Esquerda</span>
@@ -350,7 +323,6 @@
                 </div>
               </article>
 
-              <!-- 6. Rio do Poço -->
               <article class="trib-card" data-side="esquerdo" data-trib="poco">
                 <div class="trib-card-header">
                   <span class="trib-side-badge side-left">Margem Esquerda</span>
@@ -370,7 +342,6 @@
       </div>
     </section>
 
-    <!-- SEÇÃO 2: FENÔMENO DO ENCONTRO DAS ÁGUAS (COMPARAÇÃO COM O RIO AMAZONAS) -->
     <section class="section section-dark" id="encontro-aguas">
       <div class="container">
         <div class="section-header">
@@ -382,7 +353,6 @@
         </div>
 
         <div class="waters-comparison-grid">
-          <!-- Imagem 1: Comparação com o Rio Amazonas -->
           <div class="waters-photo-card">
             <div class="waters-img-wrapper">
               <img src="img/encontro-das-aguas/O-rio-de-duas-cores-no-Brasil-onde-aguas-negras-e-barrentas-correm-lado-a-lado-por-quilometros-sem-se-misturar-criando-uma-fronteira-liquida-na-imensidao-da-Amazonia.jpg" alt="Encontro das águas negras e barrentas correndo lado a lado, referência comparativa do Rio Amazonas" class="lightbox-trigger" />
@@ -396,7 +366,6 @@
             </div>
           </div>
 
-          <!-- Imagem 2: Dinâmica de Cores no Rio Itanhaém -->
           <div class="waters-photo-card">
             <div class="waters-img-wrapper">
               <img src="img/foz-encontro-itanhaem.jpg" alt="Contraste de coloração das águas escuras do Rio Itanhaém em sua foz encontrando as águas costeiras" class="lightbox-trigger" />
@@ -411,7 +380,6 @@
           </div>
         </div>
 
-        <!-- Tabela/Quadro Técnico Comparativo -->
         <div class="science-explainer">
           <div class="explainer-header">
             <h3>Por que as águas têm cores tão diferentes e demoram a se misturar?</h3>
@@ -445,7 +413,6 @@
       </div>
     </section>
 
-    <!-- SEÇÃO 3: SEÇÃO DE PROJEÇÕES DE INUNDAÇÃO E MAPA INTERATIVO (GOOGLE EARTH ENGINE) -->
     <section class="section section-projections" id="projecoes-mapa">
       <div class="container">
         <div class="section-header">
@@ -456,7 +423,6 @@
           </p>
         </div>
 
-        <!-- Abas de Alternância da Seção de Projeções -->
         <div class="projection-tabs" role="tablist" aria-label="Visualizações do Mapa e Projeções">
           <button class="proj-tab active" data-tab="tab-suscetibilidade" role="tab" aria-selected="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
@@ -468,10 +434,8 @@
           </button>
         </div>
 
-        <!-- ABA 1: MAPA DE SUSCETIBILIDADE DE INUNDAÇÃO (IMG_4839.png) -->
         <div class="proj-tab-content active" id="tab-suscetibilidade">
           <div class="susceptibility-layout">
-            <!-- Visualizador do Mapa com Zoom/Lupa -->
             <div class="map-viewer-card">
               <div class="map-viewer-toolbar">
                 <div class="toolbar-title">
@@ -503,7 +467,6 @@
               </div>
             </div>
 
-            <!-- Legenda Analítica Interativa e Interpretação -->
             <div class="map-analysis-sidebar">
               <div class="analysis-card">
                 <h3>Classificação de Suscetibilidade</h3>
@@ -563,7 +526,6 @@
           </div>
         </div>
 
-        <!-- ABA 2: MAPA INTERATIVO EMBUTIDO (HISTÓRICO DO RIO ITANHAÉM + INTEGRAÇÃO GEE) -->
         <div class="proj-tab-content" id="tab-gee-embed">
           <div class="embedded-map-wrapper">
             <div class="embedded-map-header">
@@ -579,7 +541,6 @@
               </div>
             </div>
 
-            <!-- Modo 1 (Padrão): Container de Integração Direta Google Earth Engine App -->
             <div class="gee-iframe-stage" id="geeIframeStage">
               <div class="gee-url-bar">
                 <label for="geeCustomUrl">App Google Earth Engine:</label>
@@ -613,7 +574,6 @@
               </div>
             </div>
 
-            <!-- Modo 2: Mapa Satelital Interativo com camadas e marcadores dos afluentes -->
             <div class="interactive-map-stage hidden" id="satelliteStage">
               <div id="itanhaemLeafletMap" class="leaflet-map-box"></div>
               <div class="map-stage-controls">
@@ -629,7 +589,6 @@
       </div>
     </section>
 
-    <!-- SEÇÃO 4: GALERIA DE IMAGENS (REGIÃO DO GUARA, ENCONTRO DAS ÁGUAS E BACIA) -->
     <section class="section section-light" id="galeria">
       <div class="container">
         <div class="section-header">
@@ -648,7 +607,6 @@
         </div>
 
         <div class="photo-gallery-grid" id="photoGalleryGrid">
-          <!-- Foto 1: Região do Guara -->
           <figure class="gallery-item" data-category="guara">
             <div class="gallery-img-box">
               <img src="img/guara/13ADR861.jpg" alt="Região do Guara - Rio cercado por mata ciliar densa e ponte no curso fluvial" class="lightbox-trigger" />
@@ -660,7 +618,6 @@
             </figcaption>
           </figure>
 
-          <!-- Foto 2: Encontro das Águas (Comparativo Amazonas) -->
           <figure class="gallery-item" data-category="encontro">
             <div class="gallery-img-box">
               <img src="img/encontro-das-aguas/O-rio-de-duas-cores-no-Brasil-onde-aguas-negras-e-barrentas-correm-lado-a-lado-por-quilometros-sem-se-misturar-criando-uma-fronteira-liquida-na-imensidao-da-Amazonia.jpg" alt="Encontro das águas negras e barrentas correndo lado a lado sem se misturar" class="lightbox-trigger" />
@@ -672,7 +629,6 @@
             </figcaption>
           </figure>
 
-          <!-- Foto 3: Encontro das Águas na Foz de Itanhaém -->
           <figure class="gallery-item" data-category="encontro mapeamento">
             <div class="gallery-img-box">
               <img src="img/foz-encontro-itanhaem.jpg" alt="Foz do Rio Itanhaém mostrando o contraste entre a água escura do rio e o mar verde" class="lightbox-trigger" />
@@ -684,7 +640,6 @@
             </figcaption>
           </figure>
 
-          <!-- Foto 4: Panorâmica Pôr do Sol do Rio Itanhaém -->
           <figure class="gallery-item" data-category="guara mapeamento">
             <div class="gallery-img-box">
               <img src="img/panoramica-rio-itanhaem.jpg" alt="Vista aérea do trecho final do Rio Itanhaém e área urbana" class="lightbox-trigger" />
@@ -696,7 +651,6 @@
             </figcaption>
           </figure>
 
-          <!-- Foto 5: Mapa de Suscetibilidade -->
           <figure class="gallery-item" data-category="mapeamento">
             <div class="gallery-img-box">
               <img src="img/mapa/550d7699-5eea-4ab3-9293-f6eb9b026085.jpg" alt="Mapa de Suscetibilidade de Inundação do Município de Itanhaém-SP" class="lightbox-trigger" />
@@ -711,7 +665,6 @@
       </div>
     </section>
 
-    <!-- SEÇÃO 5: AUTORAS DO TCC E INSTITUIÇÃO (UNIFESP) -->
     <section class="section section-authors" id="autoras-tcc">
       <div class="container">
         <div class="authors-banner">
@@ -751,7 +704,6 @@
     </section>
   </main>
 
-  <!-- RODAPÉ ACADÊMICO -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-col">
@@ -810,7 +762,6 @@
     </div>
   </footer>
 
-  <!-- MODAL LIGHTBOX PARA AMPLIAR IMAGENS E MAPAS -->
   <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visualização ampliada da imagem">
     <button class="lightbox-close" id="lightboxClose" aria-label="Fechar visualização">&times;</button>
     <div class="lightbox-content">

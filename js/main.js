@@ -1,12 +1,4 @@
-/**
- * PROJETO TCC: SITE EDUCACIONAL DO RIO ITANHAÉM
- * Script Principal de Interatividade, Hidrografia, Mapa e Galeria
- */
-
 document.addEventListener('DOMContentLoaded', () => {
-  /* ==========================================================================
-     1. MENU PRO CELULAR E CABEÇALHO FIXO
-     ========================================================================== */
   const siteHeader = document.querySelector('.site-header');
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mainNav = document.getElementById('mainNav');
@@ -34,14 +26,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ==========================================================================
-     2. ESQUEMA INTERATIVO DOS AFLUENTES E FILTRO POR MARGEM
-     ========================================================================== */
   const filterBtns = document.querySelectorAll('.filter-btn');
   const tribCards = document.querySelectorAll('.trib-card');
   const svgTributaries = document.querySelectorAll('.svg-tributary');
 
-  // Filtrar cartões por margem (Todos, Esquerdo, Direito)
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       filterBtns.forEach((b) => b.classList.remove('active'));
@@ -60,7 +48,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Sincronizar clique entre o Esquema SVG e os Cartões dos Afluentes
   function highlightTributary(tribId) {
     svgTributaries.forEach((svgEl) => {
       svgEl.classList.toggle('active', svgEl.getAttribute('data-trib') === tribId);
@@ -92,9 +79,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* ==========================================================================
-     3. ABAS DA SEÇÃO DE PROJEÇÕES E MAPA INTERATIVO
-     ========================================================================== */
   const projTabs = document.querySelectorAll('.proj-tab');
   const projContents = document.querySelectorAll('.proj-tab-content');
   let leafletMapInitialized = false;
@@ -126,9 +110,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* ==========================================================================
-     4. ZOOM E TELA CHEIA NO MAPA DE SUSCETIBILIDADE (IMG_4839.png)
-     ========================================================================== */
   const susceptibilityImg = document.getElementById('susceptibilityMapImg');
   const zoomInBtn = document.getElementById('zoomInBtn');
   const zoomOutBtn = document.getElementById('zoomOutBtn');
@@ -174,9 +155,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ==========================================================================
-     5. MAPA INTERATIVO EMBUTIDO (GOOGLE EARTH ENGINE)
-     ========================================================================== */
   const modeSatelliteBtn = document.getElementById('modeSatelliteBtn');
   const modeGeeIframeBtn = document.getElementById('modeGeeIframeBtn');
   const satelliteStage = document.getElementById('satelliteStage');
@@ -221,10 +199,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     leafletMapInitialized = true;
 
-    // Coordenadas centrais do curso principal do Rio Itanhaém
     itanhaemMap = L.map('itanhaemLeafletMap').setView([-24.162, -46.801], 13);
 
-    // Camada de Satélite (Esri World Imagery) + Camada de Rótulos
     const satelliteLayer = L.tileLayer(
       'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
       {
@@ -247,7 +223,6 @@ document.addEventListener('DOMContentLoaded', () => {
       { position: 'topright' }
     ).addTo(itanhaemMap);
 
-    // Marcos Hidrográficos do Rio Itanhaém e seus Afluentes
     const pointsOfInterest = [
       {
         coords: [-24.1425, -46.8175],
@@ -312,7 +287,6 @@ document.addEventListener('DOMContentLoaded', () => {
       marker.bindPopup(`<strong>${pt.title}</strong><br/><span>${pt.desc}</span>`);
     });
 
-    // Traçado ilustrativo aproximado da calha principal (~7 km)
     const mainChannelCoords = [
       [-24.1425, -46.8175],
       [-24.151, -46.811],
@@ -330,7 +304,6 @@ document.addEventListener('DOMContentLoaded', () => {
       .addTo(itanhaemMap)
       .bindPopup('<strong>Curso Principal do Rio Itanhaém</strong><br/>Extensão aproximada de 7 km do Encontro das Águas até a foz.');
 
-    // Botões de salto rápido no mapa
     const jumpBtns = document.querySelectorAll('.map-jump-btn');
     jumpBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -342,9 +315,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ==========================================================================
-     6. FILTROS DA GALERIA DE IMAGENS
-     ========================================================================== */
   const galFilterBtns = document.querySelectorAll('.gal-filter-btn');
   const galleryItems = document.querySelectorAll('.gallery-item');
 
@@ -365,9 +335,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* ==========================================================================
-     7. LIGHTBOX MODAL PARA TODAS AS FOTOS
-     ========================================================================== */
   const lightboxModal = document.getElementById('lightboxModal');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxCaption = document.getElementById('lightboxCaption');
